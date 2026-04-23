@@ -18,6 +18,10 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
+    # Interface d'administration par défaut de Django
     path('admin/', admin.site.urls),
+    
+    # Inclusion des URLs de notre application 'patients'
+    # Toutes les URLs définies dans patients/urls.py seront accessibles à la racine.
     path('', include('patients.urls')),
 ]

@@ -30,14 +30,16 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+# Liste des applications activées pour ce projet.
+# 'patients' est notre application personnalisée pour la gestion hospitalière.
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'patients',
+    'django.contrib.admin',        # Interface d'administration
+    'django.contrib.auth',         # Système d'authentification
+    'django.contrib.contenttypes', # Système de types de contenu
+    'django.contrib.sessions',     # Gestion des sessions
+    'django.contrib.messages',     # Système de messages flash
+    'django.contrib.staticfiles',  # Gestion des fichiers statiques (CSS, JB, etc.)
+    'patients',                    # Notre application
 ]
 
 MIDDLEWARE = [
@@ -55,8 +57,8 @@ ROOT_URLCONF = 'hospital.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],  # <-- C'est cette ligne qui fait le lien
-        'APP_DIRS': True,
+        'DIRS': [BASE_DIR / 'templates'],  # Chemin vers le dossier global des templates HTML
+        'APP_DIRS': True,                  # Permet de chercher aussi les templates dans les dossiers 'templates' de chaque app
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
@@ -74,14 +76,12 @@ WSGI_APPLICATION = 'hospital.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# Configuration de la base de données.
+# Par défaut, utilise SQLite, une base de données stockée dans un fichier local simple.
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'hospital_db',
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
